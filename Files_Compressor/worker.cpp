@@ -1,6 +1,6 @@
 #include "worker.h"
-#include <iostream>      // вывод сообщений в консоль
-#include <thread>        // работа с потоками
+#include <iostream>      // РІС‹РІРѕРґ СЃРѕРѕР±С‰РµРЅРёР№ РІ РєРѕРЅСЃРѕР»СЊ
+#include <thread>        // СЂР°Р±РѕС‚Р° СЃ РїРѕС‚РѕРєР°РјРё
 #include <cstdlib>
 #include <filesystem>    
 
@@ -10,7 +10,7 @@ void worker(TaskQueue<fs::path>& queue, int id) {
 
 	fs::path file;
 
-	// Определяем путь к 7-Zip в зависимости от ОС
+	// РћРїСЂРµРґРµР»СЏРµРј РїСѓС‚СЊ Рє 7-Zip 
 #ifdef _WIN32
 	std::string sevenZipPath = "C:\\Program Files\\7-Zip\\7z.exe";
 #else
@@ -24,12 +24,12 @@ void worker(TaskQueue<fs::path>& queue, int id) {
 
 			std::string command = "7z a \"" + archivePath.string() + "\" \"" + file.string() + "\" -y";
 
-			std::cout << "Поток " << id << "Сжимаю файл: "
+			std::cout << "РџРѕС‚РѕРє " << id << "РЎР¶РёРјР°СЋ С„Р°Р№Р»: "
 				<< file << std::endl;
 
 			int result = system(command.c_str());
 		}
 
 	}
-	std::cout << "Поток " << id << std::endl << "Работа завершена\n";
+	std::cout << "РџРѕС‚РѕРє " << id << std::endl << "Р Р°Р±РѕС‚Р° Р·Р°РІРµСЂС€РµРЅР°\n";
 }
